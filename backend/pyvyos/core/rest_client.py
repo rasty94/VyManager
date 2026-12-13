@@ -403,7 +403,7 @@ class RestClient(ABC):
                         error_msg = error_json["error"]
                     elif response.text:
                         error_msg = response.text[:200]
-                except:
+                except ValueError:  # non-JSON body (requests' JSONDecodeError)
                     if response.text:
                         error_msg = response.text[:200]
             error = f"HTTP Error {status}: {error_msg}"
